@@ -1,0 +1,74 @@
+<html>
+    <head>
+        <title>To Do List</title>
+    </head>
+    <style>
+        h2{
+            text-align: center;
+        }
+        .btn{
+            background-color: rgb(106, 231, 106);
+            
+        }
+        .delete-btn{
+            background-color: rgb(255, 71, 71);
+        }
+      .js-display{
+        display: grid;
+        grid-template-columns: 200px 150px 100px;
+        column-gap: 10px;
+        row-gap: 10px;
+        align-items: center;
+        margin-top: 10px;
+      
+      }
+
+    </style>
+    <body>
+        <h2> To Do List </h2>
+        <input class="js-input" placeholder="Enter Task"/>
+        <input class="js-date" type="date"/>
+        <button class="btn" onclick="addTask()"> Add</button>
+        <div class="js-todos"></div>
+    <script>
+        
+        const todolist=[];
+        
+        function display(){
+            let listitems="";
+            for(let i=0;i<todolist.length;i++){
+                const item=todolist[i];
+                const html=`<div class="js-display" ><div>${item.name}</div>  <div> ${item.date}</div>
+                    <button class="delete-btn" onclick="
+                    todolist.splice(${i},1);
+                    display();
+                    ">
+                        Delete</button></div>`;
+                console.log(html);
+                listitems+=html;
+                
+
+            }
+            document.querySelector(".js-todos").innerHTML=listitems;
+        }
+        function addTask(){
+            const inputElement=document.querySelector(".js-input");
+            let input=inputElement.value;
+            const inputdate=document.querySelector(".js-date");
+            let date=inputdate.value;
+            let arr={
+                name:input,
+                date:date,
+            }
+
+            todolist.push(arr);
+            display();
+            inputElement.value="";
+            
+
+        }
+
+    </script>
+    </body>
+    
+</html>
